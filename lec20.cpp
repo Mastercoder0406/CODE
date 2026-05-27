@@ -1,6 +1,5 @@
 // //10th March  Medium laevel problems
 
-
 // //1) chocalte distribution problem
 // class Solution
 // {
@@ -61,12 +60,7 @@
 // }
 // ;
 
-
-
 // /// for disticnct elemetn in prefix sum
-
-
-
 
 // ///* leetcode 31 NEXt permuation
 
@@ -110,6 +104,51 @@
 //     }
 // };
 
+///** GCD  of the numbers leaving range  s and e */
+#include <iostream>
+#include <vector>
+#include <algorithm>
+#include <numeric>
 
+using namespace std;
 
+int main()
+{
 
+    cout << "Enter the Number in the array" << endl;
+    int size = 5;
+    vector<int> n(size);
+    for (int i = 0; i < size; i++)
+        cin >> n[i];
+
+    cout << "ENter the start index of leaving array" << endl;
+    int s;
+    cin >> s;
+    cout << "ENter the end index of leaving array" << endl;
+    int e;
+    cin >> e;
+
+    // calcuate the forward gcd and backward Gcd
+
+    int *fgcd = new int[size];
+    int *bgcd = new int[size];
+
+    // forward gcd
+    fgcd[0] = n[0];
+    for (int i = 1; i < size; i++)
+        fgcd[i] = __gcd(fgcd[i - 1], n[i]);
+
+    // backward gcd
+    bgcd[size - 1] = n[size - 1];
+    for (int i = size - 2; i >= 0; i--)
+        bgcd[i] = __gcd(bgcd[i + 1], n[i]);
+
+    // for any range gcd
+    int l = fgcd[s - 1];
+    int r = bgcd[e + 1];
+
+    int gcde = __gcd(l, r);
+    cout << " The GCD of the range is " << gcde;
+
+    return 0;
+}
